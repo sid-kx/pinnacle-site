@@ -69,46 +69,4 @@
       success.classList.remove('is-visible');
     });
   }
-
-  // Chat widget (same Zapier chatbot as the previous site)
-  function createChatbot() {
-    if (document.querySelector('zapier-interfaces-chatbot-embed')) return;
-
-    var src = 'https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js';
-    if (!document.querySelector('script[src="' + src + '"]')) {
-      var script = document.createElement('script');
-      script.async = true;
-      script.type = 'module';
-      script.src = src;
-      document.body.appendChild(script);
-    }
-
-    var chatbot = document.createElement('zapier-interfaces-chatbot-embed');
-    chatbot.setAttribute('is-popup', 'true');
-    chatbot.setAttribute('chatbot-id', 'cmpd2aie9007nvaf2gco8orac');
-    document.body.appendChild(chatbot);
-
-    if (!document.getElementById('contactInquiryForm')) return;
-
-    var greeting = document.createElement('button');
-    greeting.type = 'button';
-    greeting.className = 'chatbot-greeting';
-    greeting.textContent = "Welcome to Pinnacle Realty, I'm here to help you with all things real estate. How can I assist you today?";
-    document.body.appendChild(greeting);
-
-    function hideGreeting() {
-      greeting.classList.add('is-hidden');
-      window.setTimeout(function () {
-        greeting.remove();
-      }, 260);
-    }
-
-    chatbot.addEventListener('click', hideGreeting, { once: true });
-    greeting.addEventListener('click', function () {
-      hideGreeting();
-      chatbot.click();
-    });
-  }
-
-  createChatbot();
 })();
