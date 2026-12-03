@@ -1,592 +1,352 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinnacle Realty, Brokerage | Real estate services across the GTA</title>
+  <meta name="description" content="Pinnacle Realty, Brokerage helps clients buy and sell property in the Greater Toronto Area and throughout Ontario. Registered with RECO.">
+  <link rel="canonical" href="https://pinnaclerealty.ca/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pinnacle Realty, Brokerage">
+  <meta property="og:description" content="Boutique real estate services across the GTA and throughout Ontario.">
+  <meta property="og:url" content="https://pinnaclerealty.ca/">
   <link rel="icon" href="/pinnacle-favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/pinnacle-favicon-32x32.png">
   <link rel="apple-touch-icon" href="/pinnacle-apple-touch-icon.png">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pinnacle Realty | Pinnacle Realty</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="preload" as="image" href="assets/images/loading.png">
-  <link rel="preload" as="image" href="assets/images/mobile-loading.png">
-  <style>
-    body.home-loading-active {
-      overflow: hidden;
-    }
-
-    .home-loading-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: #050505;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-
-    .home-loading-screen.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .home-loading-screen picture,
-    .home-loading-screen img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .home-loading-screen img {
-      object-fit: cover;
-    }
-
-    .home-loading-fade {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(214, 171, 77, 0.12), transparent 28%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.28));
-      pointer-events: none;
-    }
-    .hero-section {
-      min-height: 100vh;
-      background: url('assets/images/hero.webp') center/cover no-repeat;
-      position: relative;
-      margin-top: -140px;
-      padding-top: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      overflow: hidden;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.18) 36%, rgba(0, 0, 0, 0.54) 100%),
-        radial-gradient(circle at 72% 45%, rgba(214, 171, 77, 0.12), transparent 24%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: min(100%, 620px);
-      margin: 0 7vw 0 auto;
-      padding: 42px 40px;
-      border-radius: 28px;
-      background: rgba(10, 10, 10, 0.24);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-      color: #f5efe6;
-    }
-
-    .hero-kicker {
-      margin: 0 0 18px;
-      font-size: 0.82rem;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: #efc76d;
-      opacity: 0;
-      transform: translateY(14px);
-      animation: heroFadeUp 0.8s ease 0.15s forwards;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: clamp(2.15rem, 4.1vw, 4.4rem);
-      line-height: 1.02;
-      letter-spacing: 0.03em;
-      color: #f8f3eb;
-      min-height: 2.2em;
-      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .typed-text {
-      border-right: 2px solid rgba(239, 199, 109, 0.9);
-      padding-right: 0.08em;
-      white-space: pre-wrap;
-      animation: heroCaret 0.9s steps(1) infinite;
-    }
-
-    .typed-text.done {
-      border-right-color: transparent;
-      animation: none;
-    }
-
-    .hero-subtitle {
-      margin: 24px 0 0;
-      max-width: 520px;
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: rgba(245, 239, 230, 0.82);
-      opacity: 0;
-      transform: translateY(18px);
-      animation: heroFadeUp 0.9s ease 1.45s forwards;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 28px;
-      opacity: 0;
-      transform: translateY(18px);
-      animation: heroFadeUp 0.9s ease 1.7s forwards;
-    }
-
-    .hero-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 54px;
-      padding: 0 24px;
-      border-radius: 16px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
-    }
-
-    .hero-btn-primary {
-      background: linear-gradient(180deg, rgba(239, 199, 109, 0.95), rgba(214, 171, 77, 0.92));
-      color: #121212;
-      box-shadow: 0 18px 34px rgba(201, 152, 52, 0.18);
-    }
-
-    .hero-btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 22px 38px rgba(201, 152, 52, 0.24);
-    }
-
-    .hero-btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f5efe6;
-    }
-
-    .hero-btn-secondary:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    @keyframes heroFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes heroCaret {
-      0%, 49% {
-        border-right-color: rgba(239, 199, 109, 0.9);
-      }
-      50%, 100% {
-        border-right-color: transparent;
-      }
-    }
-
-    @media (max-width: 980px) {
-      .hero-section {
-        justify-content: center;
-        padding-top: 120px;
-      }
-
-      .hero-content {
-        margin: 0 auto;
-        width: min(100%, calc(100% - 28px));
-        padding: 34px 24px;
-        text-align: center;
-      }
-
-      .hero-subtitle {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .second-content {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 0 20px;
-      }
-
-      .second-copy {
-        max-width: 100%;
-        text-align: center;
-        transform: translateY(42px);
-      }
-
-      .second-card {
-        justify-self: center;
-        width: min(100%, 540px);
-        transform: translateY(42px);
-      }
-
-      .second-section.in-view .second-copy,
-      .second-section.in-view .second-card {
-        transform: translateY(0);
-      }
-
-      .second-text {
-        margin-left: auto;
-        margin-right: auto;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero-section {
-        min-height: calc(100vh - 20px);
-        padding-top: 104px;
-        align-items: flex-end;
-        padding-bottom: 34px;
-      }
-
-      .hero-content {
-        width: min(100%, calc(100% - 20px));
-        padding: 26px 18px;
-        border-radius: 22px;
-      }
-
-      .hero-kicker {
-        font-size: 0.72rem;
-        letter-spacing: 0.24em;
-      }
-
-      .hero-subtitle {
-        font-size: 0.96rem;
-        line-height: 1.65;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-      }
-
-      .hero-btn {
-        width: 100%;
-      }
-
-      .second-section {
-        min-height: auto;
-        padding: 88px 0;
-      }
-
-      .second-content {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        grid-template-columns: 1fr !important;
-        padding: 0 14px;
-        gap: 22px;
-      }
-
-      .second-kicker {
-        font-size: 0.72rem;
-        letter-spacing: 0.22em;
-      }
-
-      .second-copy {
-        max-width: 100%;
-        text-align: center;
-        transform: translateY(42px);
-        width: 100%;
-        order: 1;
-        flex: 0 0 auto;
-      }
-
-      .second-text {
-        font-size: 0.98rem;
-        line-height: 1.7;
-      }
-
-      .second-card {
-        padding: 26px 20px;
-        border-radius: 24px;
-        width: 100% !important;
-        max-width: 420px;
-        margin: 0 auto;
-        order: 2;
-        flex: 0 0 auto;
-        justify-self: center !important;
-      }
-      .second-section.in-view .second-copy,
-      .second-section.in-view .second-card {
-        transform: translateY(0) !important;
-      }
-
-      .second-card-title {
-        font-size: 1.75rem;
-      }
-
-      .second-card-text {
-        font-size: 0.96rem;
-      }
-    }
-    .second-section {
-      min-height: 100vh;
-      background: url('assets/images/hero2.webp') center/cover no-repeat;
-      position: relative;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      margin-top: -1px;
-    }
-
-    .second-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(
-          180deg,
-          rgba(5, 5, 5, 0) 0%,
-          rgba(5, 5, 5, 0.16) 6%,
-          rgba(8, 8, 8, 0.46) 24%,
-          rgba(8, 8, 8, 0.72) 52%,
-          rgba(5, 5, 5, 0.90) 100%
-        ),
-        radial-gradient(circle at 28% 72%, rgba(214, 171, 77, 0.10), transparent 28%),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.10) 42%, rgba(0, 0, 0, 0.34) 100%);
-      pointer-events: none;
-    }
-
-    .second-content {
-      position: relative;
-      z-index: 2;
-      width: min(100%, 1320px);
-      margin: 0 auto;
-      padding: 0 5vw;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 440px);
-      gap: 48px;
-      align-items: center;
-    }
-
-    .second-copy,
-    .second-card {
-      opacity: 0;
-      transition: opacity 0.85s ease, transform 0.85s ease;
-      will-change: transform, opacity;
-    }
-
-    .second-copy {
-      transform: translateX(-72px);
-      max-width: 700px;
-    }
-
-    .second-card {
-      transform: translateX(72px);
-      justify-self: end;
-      width: min(100%, 420px);
-      padding: 34px 30px;
-      border-radius: 34px;
-      background: rgba(14, 14, 14, 0.54);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-    }
-
-    .second-section.in-view .second-copy,
-    .second-section.in-view .second-card {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .second-kicker {
-      margin: 0 0 18px;
-      font-size: 0.8rem;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: #efc76d;
-    }
-
-    .second-title {
-      margin: 0;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: clamp(2.5rem, 4vw, 4.9rem);
-      line-height: 1.02;
-      letter-spacing: 0.02em;
-      color: #f8f3eb;
-      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.34);
-    }
-
-    .second-text {
-      margin: 24px 0 0;
-      max-width: 620px;
-      font-size: 1.08rem;
-      line-height: 1.8;
-      color: rgba(245, 239, 230, 0.84);
-    }
-
-    .second-highlight {
-      display: inline-block;
-      margin-top: 28px;
-      font-size: 0.88rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(239, 199, 109, 0.94);
-    }
-
-    .second-card-label {
-      margin: 0;
-      font-size: 0.78rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: rgba(239, 199, 109, 0.88);
-    }
-
-    .second-card-title {
-      margin: 18px 0 0;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: clamp(1.8rem, 2.4vw, 2.8rem);
-      line-height: 1.08;
-      color: #f8f3eb;
-    }
-
-    .second-card-text {
-      margin: 18px 0 0;
-      font-size: 1rem;
-      line-height: 1.75;
-      color: rgba(245, 239, 230, 0.78);
-    }
-
-    .second-card-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      margin-top: 24px;
-      padding: 0 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      color: #efc76d;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="site.css">
 </head>
-<body data-page="home" data-title="Pinnacle Realty">
-  <script>
-    document.body.classList.add('home-loading-active');
-  </script>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="home-loading-screen" id="homeLoadingScreen" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 768px)" srcset="assets/images/mobile-loading.png">
-      <img src="assets/images/loading.png" alt="">
-    </picture>
-    <div class="home-loading-fade"></div>
-  </div>
-  <div id="site-header"></div>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <symbol id="peak" viewBox="0 0 156 135">
+      <polygon points="77.5,0 156,135 117,135 77.5,65.5 38,135 0,135"></polygon>
+    </symbol>
+  </svg>
 
-  <main class="blank-main" aria-label="Pinnacle Realty page">
-    <section class="hero-section">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <p class="hero-kicker">Toronto · Mississauga · GTA</p>
-        <h1 class="hero-title"><span class="typed-text" id="typedHeroText"></span></h1>
-        <p class="hero-subtitle">Elevated marketing, sharp negotiation, and a brokerage experience designed to move with confidence. From skyline condos to family homes and new construction, Pinnacle Realty brings modern presentation to every next chapter.</p>
-        <div class="hero-actions">
-          <a href="contact.html" class="hero-btn hero-btn-primary">Book a Private Consultation</a>
-          <a href="about.html" class="hero-btn hero-btn-secondary">Discover Pinnacle</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Pinnacle Realty, back to top">
+        <img src="assets/images/pinnacle-realty-logo.png" alt="Pinnacle Realty" width="540" height="120">
+      </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#how">How we work</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#agents">Agents</a>
+        <a href="#faq">Questions</a>
+        <a href="https://join.pinnaclerealty.ca">Join us</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="small-label">Pinnacle Realty, Brokerage · Ontario</p>
+          <h1>Boutique real estate services across the GTA.</h1>
+          <p class="hero-lead">Pinnacle Realty, Brokerage helps clients buy and sell property in the Greater Toronto Area and throughout Ontario.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#contact">Book a consultation</a>
+            <a class="btn btn-outline" href="#services">See our services</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 520 460" aria-hidden="true" focusable="false">
+            <g transform="translate(10 14) scale(3.2)" fill="none" stroke="#C1A568" stroke-opacity="0.3"><polygon points="77.5,0 156,135 117,135 77.5,65.5 38,135 0,135" vector-effect="non-scaling-stroke" stroke-width="1"></polygon></g>
+            <g transform="translate(49 62) scale(2.7)" fill="none" stroke="#C1A568" stroke-opacity="0.18"><polygon points="77.5,0 156,135 117,135 77.5,65.5 38,135 0,135" vector-effect="non-scaling-stroke" stroke-width="1"></polygon></g>
+            <g transform="translate(88 110) scale(2.2)"><polygon points="77.5,0 156,135 117,135 77.5,65.5 38,135 0,135" fill="#C1A568"></polygon><polygon points="77.5,93 102,135 53,135" fill="#15161A"></polygon></g>
+            <line x1="0" y1="446.5" x2="520" y2="446.5" stroke="#C1A568" stroke-opacity="0.3" stroke-width="1"></line>
+          </svg>
+        </div>
+      </div>
+      <div class="wrap facts">
+        <div class="facts-grid">
+          <div>
+            <p class="small-label">Registered</p>
+            <p>Real Estate Council of Ontario (RECO)</p>
+          </div>
+          <div>
+            <p class="small-label">Service area</p>
+            <p>The GTA and all of Ontario</p>
+          </div>
+          <div>
+            <p class="small-label">Services</p>
+            <p>Buying and selling property</p>
+          </div>
         </div>
       </div>
     </section>
-    <section class="second-section" id="discover">
-      <div class="second-overlay"></div>
-      <div class="second-content">
-        <div class="second-copy">
-          <p class="second-kicker">Curated search. Real local insight.</p>
-          <h2 class="second-title">Find the property that feels like yours.</h2>
-          <p class="second-text">Work with experienced agents who know how to match lifestyle, location, and long-term value. Whether you're searching for a downtown statement condo, a quiet family street, or your next investment move, Pinnacle Realty helps you navigate every detail with clarity and confidence.</p>
-          <span class="second-highlight">Tailored guidance for buyers, sellers, and new construction</span>
-        </div>
 
-        <aside class="second-card" aria-label="Upcoming listings feature">
-          <p class="second-card-label">Coming Soon</p>
-          <h3 class="second-card-title">MLS integrated listings.</h3>
-          <p class="second-card-text">A more seamless way to browse active opportunities is on the way — built to help you explore available listings with the same polished experience as the rest of the brand.</p>
-          <span class="second-card-badge">Future feature preview</span>
-        </aside>
+    <section class="paper" id="services">
+      <div class="wrap section stack">
+        <div class="section-head">
+          <p class="label"><svg aria-hidden="true" focusable="false" fill="#A88A45"><use href="#peak"></use></svg>Services</p>
+          <h2 class="section-title">We handle a purchase or sale from the first call to closing day.</h2>
+        </div>
+        <div class="split">
+          <div class="service-col">
+            <h3>Selling</h3>
+            <div class="service-item"><strong>Pricing strategy</strong><span>A recommended list price based on comparable sales.</span></div>
+            <div class="service-item"><strong>Property preparation</strong><span>A list of repairs and staging changes worth making before photos.</span></div>
+            <div class="service-item"><strong>Listing presentation</strong><span>Photos and listing copy prepared before the property goes to market.</span></div>
+            <div class="service-item"><strong>Marketing exposure</strong><span>Promotion of the listing to buyers and their agents.</span></div>
+            <div class="service-item"><strong>Offer handling</strong><span>Each offer explained by price, conditions, and closing date.</span></div>
+            <div class="service-item"><strong>Closing support</strong><span>Coordination with your lawyer until the sale closes.</span></div>
+            <a class="btn btn-dark" href="#contact">Request a property evaluation</a>
+          </div>
+          <div class="service-col">
+            <h3>Buying</h3>
+            <div class="service-item"><strong>Search strategy</strong><span>Areas, property types, and budget set before the first showing.</span></div>
+            <div class="service-item"><strong>Market insight</strong><span>Recent sale prices for the streets you are considering.</span></div>
+            <div class="service-item"><strong>Showings and evaluation</strong><span>Viewings booked for you, with notes on each property's condition and price.</span></div>
+            <div class="service-item"><strong>Offer strategy</strong><span>Price and conditions chosen from comparable sales.</span></div>
+            <div class="service-item"><strong>Negotiation support</strong><span>Counteroffers handled on your behalf.</span></div>
+            <div class="service-item"><strong>Closing guidance</strong><span>Deadlines for financing, inspection, and legal work tracked to closing.</span></div>
+            <a class="btn btn-dark" href="#contact">Book a buyer consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap section stack">
+        <div class="section-head">
+          <p class="label"><svg aria-hidden="true" focusable="false" fill="#C1A568"><use href="#peak"></use></svg>How we work</p>
+          <h2 class="section-title">How we handle each file.</h2>
+        </div>
+        <div class="how-list">
+          <div class="how-row">
+            <h3>Research before a listing goes live</h3>
+            <p>For each property we list, we review zoning and permitted uses, development potential, and any city applications, then set the marketing approach.</p>
+          </div>
+          <div class="how-row">
+            <h3>A call back within minutes</h3>
+            <p>Pinnacle agents are trained to call a new inquiry within five minutes.</p>
+          </div>
+          <div class="how-row">
+            <h3>A broker who reads the numbers</h3>
+            <p>Broker of record Jag Saini spent almost four years in public accounting before real estate, and he reviews pricing and offer terms with that training.</p>
+          </div>
+          <div class="how-row">
+            <h3>One system for documents and deadlines</h3>
+            <p>Each transaction is tracked in the brokerage's transaction management software.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="leadership" id="leadership">
+      <div class="wrap section stack">
+        <div class="section-head">
+          <p class="label"><svg aria-hidden="true" focusable="false" fill="#C1A568"><use href="#peak"></use></svg>Leadership</p>
+          <h2 class="section-title">The people who run the brokerage.</h2>
+        </div>
+        <div class="leader-feature">
+          <div class="leader-photo">
+            <img src="assets/images/Jag%20Saini%20headshot.jpg" alt="Jag Saini" width="1599" height="1600" loading="lazy">
+          </div>
+          <div class="leader-body">
+            <p class="small-label">Founder and Broker of Record</p>
+            <h3>Jag Saini</h3>
+            <p>Jag comes from an accounting background. He spent almost four years in public accounting at a mid-size CPA firm in the GTA, where his work ranged from personal tax returns to financial audits, political candidate and campaign audits, CRA audits, notice to reader engagements, review engagements, and audited financial statements for small and mid-size businesses.</p>
+            <p id="bio-jag" hidden>Jag is a licensed broker in Ontario and the founder, CEO, and broker of record of Pinnacle Realty. He has worked in real estate sales and advisory since 2018. He started as a sales representative and has completed transactions across several asset classes.</p>
+            <button type="button" class="bio-toggle" aria-expanded="false" aria-controls="bio-jag">Read full bio</button>
+          </div>
+        </div>
+        <div class="leader-cards">
+          <article class="leader-card">
+            <div class="leader-card-head">
+              <img src="assets/images/rupinder-kaur%20Headshot.jpg" alt="Rupinder Kaur" width="1024" height="1024" loading="lazy">
+              <div>
+                <p class="small-label">Transaction Manager</p>
+                <h3>Rupinder Kaur</h3>
+              </div>
+            </div>
+            <p>Rupinder Kaur comes from a strong analytical and organizational background, supported by a Bachelor’s degree with a focus in Mathematics and a Diploma in Computer Applications. Her academic foundation, combined with her experience as a member of the Ontario College of Teachers and a Registered Early Childhood Educator, reflects her attention to detail, precision, and structured approach to every responsibility she takes on.</p>
+            <p id="bio-rupinder" hidden>With a natural strength in calculations, data handling, and systems-based thinking, Rupinder plays a key role in supporting transaction processes with accuracy and efficiency. Her ability to manage timelines, organize documentation, and ensure every detail is handled correctly allows transactions to move forward smoothly without delays or confusion.</p>
+            <button type="button" class="bio-toggle" aria-expanded="false" aria-controls="bio-rupinder">Read full bio</button>
+          </article>
+          <article class="leader-card">
+            <div class="leader-card-head">
+              <img src="assets/images/sid-kamboj%20Headshot.jpg" alt="Sid Kamboj" width="958" height="1050" loading="lazy">
+              <div>
+                <p class="small-label">Marketing Manager</p>
+                <h3>Sid Kamboj</h3>
+              </div>
+            </div>
+            <p>Sid Kamboj comes from a technology-driven and entrepreneurial background, built through his journey as a software student and independent web developer. As a homeschooled student with a focus on computer science, Sid has developed a deep understanding of modern digital systems, combining technical skill with real-world experience in building and managing online platforms for businesses.</p>
+            <p id="bio-sid" hidden>With hands-on experience in website development, branding, and client-focused digital solutions, Sid brings a practical and forward-thinking approach to marketing. His ability to design, build, and optimize web experiences allows Pinnacle to maintain a strong, modern presence across all digital channels, ensuring every platform reflects the professionalism and standard of the brand.</p>
+            <button type="button" class="bio-toggle" aria-expanded="false" aria-controls="bio-sid">Read full bio</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="agents" id="agents">
+      <div class="wrap section stack">
+        <div class="section-head">
+          <p class="label"><svg aria-hidden="true" focusable="false" fill="#C1A568"><use href="#peak"></use></svg>Agents</p>
+          <h2 class="section-title">Our sales representatives and brokers.</h2>
+        </div>
+        <div class="agent-grid">
+          <article class="agent-card">
+            <img src="assets/images/Jag%20Saini%20headshot.jpg" alt="Jag Saini" width="1599" height="1600" loading="lazy">
+            <div class="agent-body">
+              <p class="small-label">Principal Broker</p>
+              <h3>Jag Saini</h3>
+              <p>Office: <a href="tel:+19056097653">905-609-7653</a></p>
+              <a href="mailto:jag@pinnaclerealty.ca">jag@pinnaclerealty.ca</a>
+            </div>
+          </article>
+          <article class="agent-card">
+            <img src="assets/images/Tej%20Singh%20-%20Headshot.jpeg" alt="Tej Singh" width="896" height="1195" loading="lazy">
+            <div class="agent-body">
+              <p class="small-label">Salesperson</p>
+              <h3>Tej Singh</h3>
+              <p>Office: <a href="tel:+19056097653">905-609-7653</a></p>
+              <p>Mobile: <a href="tel:+16479195651">647-919-5651</a></p>
+              <a href="mailto:marketing@pinnaclerealty.ca">marketing@pinnaclerealty.ca</a>
+            </div>
+          </article>
+          <article class="agent-card">
+            <img src="assets/images/104%20Uyen%20Picture.jpeg" alt="Uyen Phan" width="345" height="515" loading="lazy">
+            <div class="agent-body">
+              <p class="small-label">Salesperson</p>
+              <h3>Uyen Phan</h3>
+              <p>Office: <a href="tel:+19056097653">905-609-7653</a></p>
+              <p>Mobile: <a href="tel:+14167002316">416-700-2316</a></p>
+              <a href="mailto:marketing@pinnaclerealty.ca">marketing@pinnaclerealty.ca</a>
+            </div>
+          </article>
+          <article class="agent-card">
+            <img src="assets/images/Param%20Brar%20Headshot.jpg" alt="Param Brar" width="400" height="400" loading="lazy">
+            <div class="agent-body">
+              <p class="small-label">Salesperson</p>
+              <h3>Param Brar</h3>
+              <p>Office: <a href="tel:+19056097653">905-609-7653</a></p>
+              <a href="mailto:marketing@pinnaclerealty.ca">marketing@pinnaclerealty.ca</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper" id="faq">
+      <div class="wrap section faq-grid">
+        <div class="section-head">
+          <p class="label"><svg aria-hidden="true" focusable="false" fill="#A88A45"><use href="#peak"></use></svg>Questions</p>
+          <h2 class="section-title">Questions sellers ask before listing.</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="true" aria-controls="faq-1"><span>When should I request a property evaluation?</span><span class="faq-sign" aria-hidden="true">−</span></button>
+            <p class="faq-a" id="faq-1">Before you are ready to list. An early evaluation leaves time to plan timing, pricing, and any improvements.</p>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-2"><span>Do I need to fully renovate before selling?</span><span class="faq-sign" aria-hidden="true">+</span></button>
+            <p class="faq-a" id="faq-2" hidden>Not always. Selective updates and good preparation can do more than a major renovation, depending on the property and the likely buyer.</p>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-3"><span>What makes listing presentation so important?</span><span class="faq-sign" aria-hidden="true">+</span></button>
+            <p class="faq-a" id="faq-3" hidden>Buyers form an opinion quickly. Good photos and a well-prepared listing can bring more showings and put you in a stronger position when offers arrive.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap section split">
+        <div class="contact-info">
+          <p class="label"><svg aria-hidden="true" focusable="false" fill="#C1A568"><use href="#peak"></use></svg>Contact</p>
+          <h2 class="section-title">Tell us what you need and we will call you back.</h2>
+          <div class="contact-details">
+            <div>
+              <p class="small-label">Phone</p>
+              <a href="tel:+19056097653">(905) 609-SOLD (7653)</a>
+            </div>
+            <div>
+              <p class="small-label">Email</p>
+              <a href="mailto:marketing@pinnaclerealty.ca">marketing@pinnaclerealty.ca</a>
+            </div>
+            <div>
+              <p class="small-label">Office</p>
+              <address>1625 Steeles Ave East, Unit 19<br>Brampton, ON L6T 4T7</address>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-box">
+          <form class="contact-form" id="contactInquiryForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="contactName">Full name</label>
+                <input id="contactName" name="contactName" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="contactPhone">Phone</label>
+                <input id="contactPhone" name="contactPhone" type="tel" autocomplete="tel" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" name="contactEmail" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="contactIntent">I want to</label>
+              <select id="contactIntent" name="contactIntent">
+                <option value="Selling">Sell a property</option>
+                <option value="Buying">Buy a property</option>
+                <option value="Property Evaluation">Get a property evaluation</option>
+                <option value="Listing Alerts">Receive listing alerts</option>
+                <option value="General Inquiry">Ask something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="contactMessage" rows="4"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit">Submit Inquiry</button>
+              <button type="reset" id="contactReset">Reset form</button>
+            </div>
+          </form>
+          <div class="contact-success-state" id="contactSuccessState" aria-live="polite">
+            <p class="small-label">Message received</p>
+            <h3>Your inquiry has been received.</h3>
+            <p>Pinnacle Realty will be in touch soon.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <div id="site-footer"></div>
-  <script src="script.js"></script>
-  <script>
-    window.addEventListener('load', () => {
-      const loadingScreen = document.getElementById('homeLoadingScreen');
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <img src="assets/images/pinnacle-realty-logo.png" alt="Pinnacle Realty" width="540" height="120" loading="lazy">
+        <div class="footer-links">
+          <a href="https://agentsso.pinnaclerealty.ca">Agents login</a>
+          <a href="https://blogs.pinnaclerealty.ca">Blog</a>
+          <a href="https://keybox.payload.com/pinnacle-realty/payment/pinnacle-realty-trust">Trust payment</a>
+          <a href="https://join.pinnaclerealty.ca">Join us</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Pinnacle Realty, Brokerage. Copyright <span id="year">2026</span>. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-      window.setTimeout(() => {
-        loadingScreen?.classList.add('is-hidden');
-        document.body.classList.remove('home-loading-active');
-
-        window.setTimeout(() => {
-          loadingScreen?.remove();
-        }, 500);
-      }, 350);
-    });
-  </script>
-  <script>
-    (function () {
-      const typedTarget = document.getElementById('typedHeroText');
-      if (typedTarget) {
-        const message = 'Where luxury listings meet modern ambition.';
-        let index = 0;
-
-        const typeNext = () => {
-          typedTarget.textContent = message.slice(0, index);
-          index += 1;
-
-          if (index <= message.length) {
-            const nextDelay = message.charAt(index - 1) === ' ' ? 40 : 32;
-            window.setTimeout(typeNext, nextDelay);
-          } else {
-            typedTarget.classList.add('done');
-          }
-        };
-
-        window.setTimeout(typeNext, 450);
-      }
-
-      const secondSection = document.querySelector('.second-section');
-      if (!secondSection) return;
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            secondSection.classList.add('in-view');
-            observer.unobserve(secondSection);
-          }
-        });
-      }, {
-        threshold: 0.22
-      });
-
-      observer.observe(secondSection);
-    })();
-  </script>
+  <script src="site.js"></script>
+  <script type="module" src="assets/js/contact-form.js"></script>
 </body>
 </html>
